@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eeeae1">
+<title>C – Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eeeae1; --card:#f7f4ec; --ink:#1d1b16; --muted:#6b665a; --line:#d8d2c2; --btn:#1d1b16; --btn-ink:#f7f4ec;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#17150f; --card:#201e17; --ink:#f1ede2; --muted:#a29c8b; --line:#34311f; --btn:#f1ede2; --btn-ink:#17150f;}
+}
+:root[data-theme="dark"]{--bg:#17150f; --card:#201e17; --ink:#f1ede2; --muted:#a29c8b; --line:#34311f; --btn:#f1ede2; --btn-ink:#17150f;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:28px 20px 48px}
+main{width:100%;max-width:520px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.tile{width:36px;height:36px;border-radius:11px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+select{font:inherit;font-size:14px;font-weight:600;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1{margin:0;font-size:clamp(40px,12vw,56px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.lead{margin:16px 0 28px;color:var(--muted);line-height:1.7;max-width:42ch}
+.btn{border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px;border-radius:18px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:700;font-size:17px;text-decoration:none}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:focus-visible,.row:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.stats div{padding:14px 10px;text-align:center}
+.stats div+div{border-inline-start:1px solid var(--line)}
+.stats b{display:block;font-size:18px;font-weight:800}
+.stats span{font-size:12.5px;color:var(--muted)}
+.note{margin:14px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+h2{margin:44px 0 12px;font-size:20px;font-weight:800}
+.rows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:16px;color:inherit;text-decoration:none}
+.row+.row{border-top:1px solid var(--line)}
+.row:hover{background:rgba(127,118,90,.1)}
+.t{flex:1;display:flex;flex-direction:column;gap:2px}
+.t b{font-weight:700}
+.t span{font-size:13px;color:var(--muted)}
+.go{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir="rtl"] .row .go{transform:scaleX(-1)}
+dialog{width:calc(100% - 32px);max-width:480px;margin:auto auto 16px;padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,18,12,.45)}
+dialog h3{margin:0 0 4px;font-size:18px;font-weight:800}
+dialog p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;background:var(--bg)}
+.opt:hover{border-color:var(--ink)}
+.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.opt .t b{font-size:16px}
+.close{margin-top:12px;width:100%;padding:12px;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.donate{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.donate p{margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:14.5px}
+.btn2{display:flex;align-items:center;justify-content:center;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+.btn2:hover{background:var(--ink);color:var(--bg)}
+.btn2:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <!-- Replace every href="#" with your real links (Cicon, Clauncher, Discord, Telegram, Profile, Donate). Texts are in the "L" object in the script at the bottom. -->
+  <div class="top">
+    <div class="brand"><span class="tile" aria-hidden="true">C</span>C</div>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ru">Русский</option>
+      <option value="id">Indonesia</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
+
+  <h1 data-i18n="h1">Download C.</h1>
+  <p class="lead" data-i18n="lead">Free and ready to use. Tap the button below to get the latest version.</p>
+
+  <button class="btn" type="button" id="dl">
+    <svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+    <span data-i18n="dl">Download now</span>
+  </button>
+  <dialog id="pick" aria-labelledby="pt">
+    <h3 id="pt" data-i18n="pickTitle">Choose what to download</h3>
+    <p data-i18n="pickText">Tap one to start downloading.</p>
+    <div class="opts">
+      <a class="opt" href="#">
+        <span class="t"><b>Cicon</b><span data-i18n="optI">Download Cicon</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+      </a>
+      <a class="opt" href="#">
+        <span class="t"><b>Clauncher</b><span data-i18n="optL">Download Clauncher</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+      </a>
+    </div>
+    <button class="close" type="button" id="x" data-i18n="close">Close</button>
+  </dialog>
+  <div class="stats">
+    <div><b>1.0.0</b><span data-i18n="version">Version</span></div>
+    <div><b>00 MB</b><span data-i18n="size">Size</span></div>
+    <div><b data-i18n="free">Free</b><span data-i18n="price">Price</span></div>
+  </div>
+  <p class="note" data-i18n="note">Download only from this page.</p>
+
+  <h2 data-i18n="join">Join and connect</h2>
+  <div class="rows">
+    <a class="row" href="#">
+      <svg class="i" viewBox="0 0 24 24" style="color:#5865f2"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>
+      <span class="t"><b>Discord</b><span data-i18n="discord">Join the server</span></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    <a class="row" href="#">
+      <svg class="i" viewBox="0 0 24 24" style="color:#27a6e5"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>
+      <span class="t"><b>Telegram</b><span data-i18n="telegram">Join the channel</span></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    <a class="row" href="#">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span class="t"><b data-i18n="profile">Profile</b><span data-i18n="profileSub">View my account</span></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <h2 data-i18n="support">Support C</h2>
+  <div class="donate">
+    <p data-i18n="supportText">Everything is free. If you’d like to help development, you can send a tip with the button below. Optional, any amount.</p>
+    <a class="btn2" href="#" data-i18n="tip">Donate</a>
+  </div>
+
+  <footer>© 2026 C</footer>
+</main>
+<script>
+const L={
+en:{title:"C – Download",h1:"Download C.",lead:"Free and ready to use. Tap the button below to get the latest version.",dl:"Download now",pickTitle:"Choose what to download",pickText:"Tap one to start downloading.",optI:"Download Cicon",optL:"Download Clauncher",close:"Close",version:"Version",size:"Size",free:"Free",price:"Price",note:"Download only from this page.",join:"Join and connect",discord:"Join the server",telegram:"Join the channel",profile:"Profile",profileSub:"View my account",support:"Support C",supportText:"Everything is free. If you’d like to help development, you can send a tip with the button below. Optional, any amount.",tip:"Donate"},
+ru:{title:"C – Скачать",h1:"Скачать C.",lead:"Бесплатно и готово к использованию. Нажмите кнопку ниже, чтобы получить последнюю версию.",dl:"Скачать",pickTitle:"Выберите, что скачать",pickText:"Нажмите на один из вариантов, чтобы начать загрузку.",optI:"Скачать Cicon",optL:"Скачать Clauncher",close:"Закрыть",version:"Версия",size:"Размер",free:"Бесплатно",price:"Цена",note:"Скачивайте только с этой страницы.",join:"Присоединяйтесь",discord:"Войти на сервер",telegram:"Подписаться на канал",profile:"Профиль",profileSub:"Мой аккаунт",support:"Поддержать C",supportText:"Всё бесплатно. Если хотите помочь развитию, можно отправить донат кнопкой ниже. Добровольно, любая сумма.",tip:"Донат"},
+id:{title:"C – Unduh",h1:"Unduh C.",lead:"Gratis dan siap dipakai. Ketuk tombol di bawah untuk mengunduh versi terbaru.",dl:"Unduh sekarang",pickTitle:"Pilih yang mau diunduh",pickText:"Ketuk salah satu untuk mulai mengunduh.",optI:"Unduh Cicon",optL:"Unduh Clauncher",close:"Tutup",version:"Versi",size:"Ukuran",free:"Gratis",price:"Harga",note:"Unduh hanya dari halaman ini.",join:"Gabung dan kenalan",discord:"Gabung server",telegram:"Gabung channel",profile:"Profil",profileSub:"Lihat akunku",support:"Dukung C",supportText:"Semuanya gratis. Kalau mau membantu pengembangan, kamu bisa traktir lewat tombol di bawah. Sukarela, nominal bebas.",tip:"Traktir"},
+ar:{title:"C – تحميل",h1:"حمّل C.",lead:"مجاني وجاهز للاستخدام. اضغط الزر أدناه للحصول على أحدث إصدار.",dl:"حمّل الآن",pickTitle:"اختر ما تريد تحميله",pickText:"اضغط على أحد الخيارين لبدء التحميل.",optI:"تحميل Cicon",optL:"تحميل Clauncher",close:"إغلاق",version:"الإصدار",size:"الحجم",free:"مجاني",price:"السعر",note:"حمّل فقط من هذه الصفحة.",join:"انضم وتواصل",discord:"انضم إلى السيرفر",telegram:"انضم إلى القناة",profile:"الملف الشخصي",profileSub:"عرض حسابي",support:"ادعم C",supportText:"كل شيء مجاني. إذا أردت دعم التطوير يمكنك التبرع عبر الزر أدناه. اختياري وبأي مبلغ.",tip:"تبرّع"}
+};
+const sel=document.getElementById('lang');
+function setLang(l){
+  const t=L[l]||L.en;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.title=t.title;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t[e.dataset.i18n]});
+  sel.value=l;
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+let saved='en';
+try{saved=localStorage.getItem('lang')||'en'}catch(e){}
+if(!L[saved])saved='en';
+sel.addEventListener('change',()=>setLang(sel.value));
+setLang(saved);
+const d=document.getElementById('pick');
+document.getElementById('dl').addEventListener('click',()=>d.showModal());
+document.getElementById('x').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+</script>
+</body>
+</html>
