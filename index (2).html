@@ -66,7 +66,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 </head>
 <body>
 <main>
-  <!-- Replace every href="#" with your real links (Cicon, Clauncher, Discord, Telegram, Profile, Donate). Texts are in the "L" object in the script at the bottom. -->
+  <!-- Replace every href="#" with your real links (Telegram, Profile, Donate). Texts are in the "L" object in the script at the bottom. -->
   <div class="top">
     <div class="brand"><span class="tile" aria-hidden="true">C</span>C</div>
     <select id="lang" aria-label="Language">
@@ -80,25 +80,10 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <h1 data-i18n="h1">Download C.</h1>
   <p class="lead" data-i18n="lead">Free and ready to use. Tap the button below to get the latest version.</p>
 
-  <button class="btn" type="button" id="dl">
+  <a class="btn" id="dl" href="https://www.mediafire.com/file/3t4rhekby7pq4yc/Cicon.apk/file">
     <svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
     <span data-i18n="dl">Download now</span>
-  </button>
-  <dialog id="pick" aria-labelledby="pt">
-    <h3 id="pt" data-i18n="pickTitle">Choose what to download</h3>
-    <p data-i18n="pickText">Tap one to start downloading.</p>
-    <div class="opts">
-      <a class="opt" href="#">
-        <span class="t"><b>Cicon</b><span data-i18n="optI">Download Cicon</span></span>
-        <svg class="go" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
-      </a>
-      <a class="opt" href="#">
-        <span class="t"><b>Clauncher</b><span data-i18n="optL">Download Clauncher</span></span>
-        <svg class="go" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
-      </a>
-    </div>
-    <button class="close" type="button" id="x" data-i18n="close">Close</button>
-  </dialog>
+  </a>
   <div class="stats">
     <div><b>1.0.0</b><span data-i18n="version">Version</span></div>
     <div><b>00 MB</b><span data-i18n="size">Size</span></div>
@@ -108,19 +93,14 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 
   <h2 data-i18n="join">Join and connect</h2>
   <div class="rows">
-    <a class="row" href="#">
-      <svg class="i" viewBox="0 0 24 24" style="color:#5865f2"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>
-      <span class="t"><b>Discord</b><span data-i18n="discord">Join the server</span></span>
-      <svg class="go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </a>
-    <a class="row" href="#">
+    <a class="row" href="https://t.me/jonnathannothing">
       <svg class="i" viewBox="0 0 24 24" style="color:#27a6e5"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>
       <span class="t"><b>Telegram</b><span data-i18n="telegram">Join the channel</span></span>
       <svg class="go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
     </a>
-    <a class="row" href="#">
+    <a class="row" href="https://www.tiktok.com/@tanseconda">
       <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-      <span class="t"><b data-i18n="profile">Profile</b><span data-i18n="profileSub">View my account</span></span>
+      <span class="t"><b data-i18n="profile">Creator</b><span data-i18n="profileSub">Jonathan (fath##)</span></span>
       <svg class="go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
     </a>
   </div>
@@ -128,17 +108,17 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <h2 data-i18n="support">Support C</h2>
   <div class="donate">
     <p data-i18n="supportText">Everything is free. If you’d like to help development, you can send a tip with the button below. Optional, any amount.</p>
-    <a class="btn2" href="#" data-i18n="tip">Donate</a>
+    <a class="btn2" href="https://sociabuzz.com/tannotihng/tribe" data-i18n="tip">Donate</a>
   </div>
 
   <footer>© 2026 C</footer>
 </main>
 <script>
 const L={
-en:{title:"C – Download",h1:"Download C.",lead:"Free and ready to use. Tap the button below to get the latest version.",dl:"Download now",pickTitle:"Choose what to download",pickText:"Tap one to start downloading.",optI:"Download Cicon",optL:"Download Clauncher",close:"Close",version:"Version",size:"Size",free:"Free",price:"Price",note:"Download only from this page.",join:"Join and connect",discord:"Join the server",telegram:"Join the channel",profile:"Profile",profileSub:"View my account",support:"Support C",supportText:"Everything is free. If you’d like to help development, you can send a tip with the button below. Optional, any amount.",tip:"Donate"},
-ru:{title:"C – Скачать",h1:"Скачать C.",lead:"Бесплатно и готово к использованию. Нажмите кнопку ниже, чтобы получить последнюю версию.",dl:"Скачать",pickTitle:"Выберите, что скачать",pickText:"Нажмите на один из вариантов, чтобы начать загрузку.",optI:"Скачать Cicon",optL:"Скачать Clauncher",close:"Закрыть",version:"Версия",size:"Размер",free:"Бесплатно",price:"Цена",note:"Скачивайте только с этой страницы.",join:"Присоединяйтесь",discord:"Войти на сервер",telegram:"Подписаться на канал",profile:"Профиль",profileSub:"Мой аккаунт",support:"Поддержать C",supportText:"Всё бесплатно. Если хотите помочь развитию, можно отправить донат кнопкой ниже. Добровольно, любая сумма.",tip:"Донат"},
-id:{title:"C – Unduh",h1:"Unduh C.",lead:"Gratis dan siap dipakai. Ketuk tombol di bawah untuk mengunduh versi terbaru.",dl:"Unduh sekarang",pickTitle:"Pilih yang mau diunduh",pickText:"Ketuk salah satu untuk mulai mengunduh.",optI:"Unduh Cicon",optL:"Unduh Clauncher",close:"Tutup",version:"Versi",size:"Ukuran",free:"Gratis",price:"Harga",note:"Unduh hanya dari halaman ini.",join:"Gabung dan kenalan",discord:"Gabung server",telegram:"Gabung channel",profile:"Profil",profileSub:"Lihat akunku",support:"Dukung C",supportText:"Semuanya gratis. Kalau mau membantu pengembangan, kamu bisa traktir lewat tombol di bawah. Sukarela, nominal bebas.",tip:"Traktir"},
-ar:{title:"C – تحميل",h1:"حمّل C.",lead:"مجاني وجاهز للاستخدام. اضغط الزر أدناه للحصول على أحدث إصدار.",dl:"حمّل الآن",pickTitle:"اختر ما تريد تحميله",pickText:"اضغط على أحد الخيارين لبدء التحميل.",optI:"تحميل Cicon",optL:"تحميل Clauncher",close:"إغلاق",version:"الإصدار",size:"الحجم",free:"مجاني",price:"السعر",note:"حمّل فقط من هذه الصفحة.",join:"انضم وتواصل",discord:"انضم إلى السيرفر",telegram:"انضم إلى القناة",profile:"الملف الشخصي",profileSub:"عرض حسابي",support:"ادعم C",supportText:"كل شيء مجاني. إذا أردت دعم التطوير يمكنك التبرع عبر الزر أدناه. اختياري وبأي مبلغ.",tip:"تبرّع"}
+en:{title:"C – Download",h1:"Download C.",lead:"Free and ready to use. Tap the button below to get the latest version.",dl:"Download now",version:"Version",size:"Size",free:"Free",price:"Price",note:"Download only from this page.",join:"Join and connect",telegram:"Join the channel",profile:"Creator",profileSub:"Jonathan (fath##)",support:"Support C",supportText:"Everything is free. If you’d like to help development, you can send a tip with the button below. Optional, any amount.",tip:"Donate"},
+ru:{title:"C – Скачать",h1:"Скачать C.",lead:"Бесплатно и готово к использованию. Нажмите кнопку ниже, чтобы получить последнюю версию.",dl:"Скачать",version:"Версия",size:"Размер",free:"Бесплатно",price:"Цена",note:"Скачивайте только с этой страницы.",join:"Присоединяйтесь",telegram:"Подписаться на канал",profile:"Создатель",profileSub:"Jonathan (fath##)",support:"Поддержать C",supportText:"Всё бесплатно. Если хотите помочь развитию, можно отправить донат кнопкой ниже. Добровольно, любая сумма.",tip:"Донат"},
+id:{title:"C – Unduh",h1:"Unduh C.",lead:"Gratis dan siap dipakai. Ketuk tombol di bawah untuk mengunduh versi terbaru.",dl:"Unduh sekarang",version:"Versi",size:"Ukuran",free:"Gratis",price:"Harga",note:"Unduh hanya dari halaman ini.",join:"Gabung dan kenalan",telegram:"Gabung channel",profile:"Pencipta",profileSub:"Jonathan (fath##)",support:"Dukung C",supportText:"Semuanya gratis. Kalau mau membantu pengembangan, kamu bisa traktir lewat tombol di bawah. Sukarela, nominal bebas.",tip:"Traktir"},
+ar:{title:"C – تحميل",h1:"حمّل C.",lead:"مجاني وجاهز للاستخدام. اضغط الزر أدناه للحصول على أحدث إصدار.",dl:"حمّل الآن",version:"الإصدار",size:"الحجم",free:"مجاني",price:"السعر",note:"حمّل فقط من هذه الصفحة.",join:"انضم وتواصل",telegram:"انضم إلى القناة",profile:"المطوّر",profileSub:"Jonathan (fath##)",support:"ادعم C",supportText:"كل شيء مجاني. إذا أردت دعم التطوير يمكنك التبرع عبر الزر أدناه. اختياري وبأي مبلغ.",tip:"تبرّع"}
 };
 const sel=document.getElementById('lang');
 function setLang(l){
@@ -155,10 +135,6 @@ try{saved=localStorage.getItem('lang')||'en'}catch(e){}
 if(!L[saved])saved='en';
 sel.addEventListener('change',()=>setLang(sel.value));
 setLang(saved);
-const d=document.getElementById('pick');
-document.getElementById('dl').addEventListener('click',()=>d.showModal());
-document.getElementById('x').addEventListener('click',()=>d.close());
-d.addEventListener('click',e=>{if(e.target===d)d.close()});
 </script>
 </body>
 </html>
